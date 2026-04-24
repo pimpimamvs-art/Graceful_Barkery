@@ -108,15 +108,15 @@ export default function Order({ onNavigate }: OrderProps) {
   const minDate = today.toISOString().split('T')[0];
 
   return (
-    <div className="page-transition min-h-screen bg-cream-50">
+    <div className="page-transition min-h-screen bg-stone-50">
       {/* Header */}
-      <section className="bg-sage-50 border-b border-stone-100 py-14">
+      <section className="bg-mint-100 border-b border-mint-200 py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <h1 className="text-5xl md:text-6xl font-semibold text-stone-900 mb-3 flex items-center gap-4 tracking-tight">
-            <ShoppingCart className="w-10 h-10 text-emerald-600" />
+          <h1 className="text-5xl md:text-6xl font-serif font-bold text-stone-900 mb-2 flex items-center gap-3">
+            <ShoppingCart className="w-10 h-10 text-stone-700" />
             Place Your Order
           </h1>
-          <p className="text-lg text-stone-600">
+          <p className="text-lg text-stone-700">
             Please allow 48 hours for processing. All orders must be placed 2 days in advance.
           </p>
         </div>
@@ -127,10 +127,10 @@ export default function Order({ onNavigate }: OrderProps) {
         <div className="grid lg:grid-cols-3 gap-8">
           {/* Form Section */}
           <div className="lg:col-span-2">
-            <form onSubmit={handleSubmit} className="bg-white rounded-2xl shadow-soft p-8">
+            <form onSubmit={handleSubmit} className="bg-white rounded-lg shadow-sm p-8">
               {/* Items Selection */}
               <div className="mb-10">
-                <h2 className="text-2xl font-semibold text-stone-900 mb-6">
+                <h2 className="text-2xl font-serif font-semibold text-stone-900 mb-6">
                   Select Items
                 </h2>
                 {errors.items && (
@@ -143,17 +143,17 @@ export default function Order({ onNavigate }: OrderProps) {
                   {orderItems.map((item) => (
                     <div
                       key={item.id}
-                      className="flex items-center justify-between p-4 border border-stone-200 rounded-xl hover:border-emerald-300 hover:bg-emerald-50/50 transition-all duration-200"
+                      className="flex items-center justify-between p-4 border border-stone-200 rounded-lg hover:border-mint-400 hover:bg-mint-50 transition-colors"
                     >
                       <div>
                         <h3 className="font-medium text-stone-900">{item.name}</h3>
-                        <p className="text-emerald-700 font-semibold">${item.price.toFixed(2)}</p>
+                        <p className="text-stone-700 font-semibold">${item.price.toFixed(2)}</p>
                       </div>
                       <div className="flex items-center gap-3">
                         <button
                           type="button"
                           onClick={() => updateQuantity(item.id, -1)}
-                          className="w-10 h-10 flex items-center justify-center border border-stone-200 rounded-lg hover:bg-stone-100 hover:border-stone-300 transition-all duration-200"
+                          className="w-10 h-10 flex items-center justify-center border border-stone-300 rounded hover:bg-stone-100 transition-colors"
                           disabled={item.quantity === 0}
                         >
                           −
@@ -164,7 +164,7 @@ export default function Order({ onNavigate }: OrderProps) {
                         <button
                           type="button"
                           onClick={() => updateQuantity(item.id, 1)}
-                          className="w-10 h-10 flex items-center justify-center border border-stone-200 rounded-lg hover:bg-emerald-50 hover:border-emerald-300 transition-all duration-200"
+                          className="w-10 h-10 flex items-center justify-center border border-stone-300 rounded hover:bg-stone-100 transition-colors"
                         >
                           +
                         </button>
@@ -176,7 +176,7 @@ export default function Order({ onNavigate }: OrderProps) {
 
               {/* Contact Information */}
               <div className="mb-10">
-                <h2 className="text-2xl font-semibold text-stone-900 mb-6">
+                <h2 className="text-2xl font-serif font-semibold text-stone-900 mb-6">
                   Your Information
                 </h2>
                 <div className="space-y-5">
@@ -189,8 +189,8 @@ export default function Order({ onNavigate }: OrderProps) {
                       name="name"
                       value={formData.name}
                       onChange={handleInputChange}
-                      className={`w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all duration-200 ${
-                        errors.name ? 'border-red-500' : 'border-stone-200'
+                      className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-mint-500 transition-colors ${
+                        errors.name ? 'border-red-500' : 'border-stone-300'
                       }`}
                       placeholder="Jane Smith"
                     />
@@ -207,8 +207,8 @@ export default function Order({ onNavigate }: OrderProps) {
                         name="email"
                         value={formData.email}
                         onChange={handleInputChange}
-                        className={`w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all duration-200 ${
-                          errors.email ? 'border-red-500' : 'border-stone-200'
+                        className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-mint-500 transition-colors ${
+                          errors.email ? 'border-red-500' : 'border-stone-300'
                         }`}
                         placeholder="jane@example.com"
                       />
@@ -224,8 +224,8 @@ export default function Order({ onNavigate }: OrderProps) {
                         name="phone"
                         value={formData.phone}
                         onChange={handleInputChange}
-                        className={`w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all duration-200 ${
-                          errors.phone ? 'border-red-500' : 'border-stone-200'
+                        className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-mint-500 transition-colors ${
+                          errors.phone ? 'border-red-500' : 'border-stone-300'
                         }`}
                         placeholder="(555) 123-4567"
                       />
@@ -243,8 +243,8 @@ export default function Order({ onNavigate }: OrderProps) {
                       value={formData.pickupDate}
                       onChange={handleInputChange}
                       min={minDate}
-                      className={`w-full px-4 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all duration-200 ${
-                        errors.pickupDate ? 'border-red-500' : 'border-stone-200'
+                      className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-mint-500 transition-colors ${
+                        errors.pickupDate ? 'border-red-500' : 'border-stone-300'
                       }`}
                     />
                     {errors.pickupDate && (
@@ -261,7 +261,7 @@ export default function Order({ onNavigate }: OrderProps) {
                       value={formData.requests}
                       onChange={handleInputChange}
                       rows={4}
-                      className="w-full px-4 py-3 border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all duration-200 resize-none"
+                      className="w-full px-4 py-3 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-mint-500 transition-colors resize-none"
                       placeholder="Any dietary restrictions, allergies, or special instructions..."
                     />
                   </div>
@@ -290,8 +290,8 @@ export default function Order({ onNavigate }: OrderProps) {
 
           {/* Order Summary Sidebar */}
           <div className="lg:col-span-1">
-            <div className="bg-white rounded-2xl shadow-soft p-6 sticky top-24 max-h-fit">
-              <h2 className="text-2xl font-semibold text-stone-900 mb-6">
+            <div className="bg-white rounded-lg shadow-sm p-6 sticky top-24 max-h-fit">
+              <h2 className="text-2xl font-serif font-semibold text-stone-900 mb-6">
                 Order Summary
               </h2>
 
@@ -328,9 +328,9 @@ export default function Order({ onNavigate }: OrderProps) {
                       <span>Tax (estimated)</span>
                       <span>${(total * 0.08).toFixed(2)}</span>
                     </div>
-                    <div className="flex justify-between items-center text-2xl font-bold text-stone-900">
+                    <div className="flex justify-between items-center text-2xl font-serif font-bold text-stone-900">
                       <span>Total</span>
-                      <span className="text-emerald-700">${(total * 1.08).toFixed(2)}</span>
+                      <span>${(total * 1.08).toFixed(2)}</span>
                     </div>
                   </div>
                 </>
