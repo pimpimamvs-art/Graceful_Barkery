@@ -1,4 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Lato:wght@300;400;600&display=swap');
+@import 'geist/font/sans';
+@import 'geist/font/mono';
 
 @tailwind base;
 @tailwind components;
@@ -10,40 +11,82 @@
   }
 
   body {
-    @apply bg-stone-50 text-stone-800 font-sans;
+    @apply bg-cream-50 text-stone-800 font-sans antialiased;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    @apply font-serif font-semibold;
+    @apply font-sans font-semibold tracking-tight;
   }
 }
 
 @layer components {
+  /* Primary CTA button - distinctive green for actions like "Buy", "Place Order" */
   .btn-primary {
-    @apply px-6 py-3 bg-stone-800 text-white font-medium rounded-lg hover:bg-stone-900 transition-colors duration-200;
+    @apply px-6 py-3 bg-emerald-600 text-white font-medium rounded-lg 
+           hover:bg-emerald-700 hover:-translate-y-0.5 hover:shadow-lg
+           active:translate-y-0 active:shadow-md
+           transition-all duration-200 ease-out;
   }
 
+  /* Secondary button - outlined style */
   .btn-secondary {
-    @apply px-6 py-3 border-2 border-stone-800 text-stone-800 font-medium rounded-lg hover:bg-stone-800 hover:text-stone-50 transition-colors duration-200;
+    @apply px-6 py-3 border-2 border-stone-800 text-stone-800 font-medium rounded-lg 
+           hover:bg-stone-800 hover:text-white hover:-translate-y-0.5 hover:shadow-md
+           active:translate-y-0
+           transition-all duration-200 ease-out;
   }
 
+  /* Navigation link with subtle underline animation */
   .btn-nav {
-    @apply text-stone-700 font-medium hover:text-stone-900 transition-colors duration-200;
+    @apply text-stone-700 font-medium relative
+           hover:text-stone-900 transition-colors duration-200;
+  }
+
+  .btn-nav::after {
+    content: '';
+    @apply absolute bottom-0 left-0 w-0 h-0.5 bg-emerald-600 
+           transition-all duration-300 ease-out;
+  }
+
+  .btn-nav:hover::after {
+    @apply w-full;
   }
 
   .section-title {
-    @apply text-4xl md:text-5xl font-serif font-bold text-stone-900 mb-6;
+    @apply text-4xl md:text-5xl font-semibold text-stone-900 mb-6 tracking-tight;
   }
 
+  /* Product card with lift effect on hover */
   .product-card {
-    @apply bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200 border border-mint-100;
+    @apply bg-white rounded-xl overflow-hidden shadow-sm border border-stone-100
+           hover:shadow-xl hover:-translate-y-1
+           transition-all duration-300 ease-out;
   }
 
   .gallery-frame {
-    @apply bg-gradient-to-br from-mint-50 to-mint-100 flex items-center justify-center rounded-lg relative overflow-hidden;
+    @apply bg-gradient-to-br from-sage-50 to-sage-100 flex items-center justify-center rounded-xl relative overflow-hidden;
   }
 
   .page-transition {
     @apply transition-opacity duration-300;
+  }
+
+  /* Form input focus animation */
+  .form-input {
+    @apply w-full px-4 py-3 border border-stone-200 rounded-lg bg-white
+           focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20
+           transition-all duration-200;
+  }
+
+  /* Subtle shimmer for loading states */
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
+  }
+
+  .loading-shimmer {
+    background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
   }
 }
