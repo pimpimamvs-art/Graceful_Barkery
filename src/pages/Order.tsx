@@ -110,10 +110,10 @@ export default function Order({ onNavigate }: OrderProps) {
   return (
     <div className="page-transition min-h-screen bg-stone-50">
       {/* Header */}
-      <section className="bg-white border-b border-stone-200 py-12">
+      <section className="bg-mint-100 border-b border-mint-200 py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <h1 className="text-5xl md:text-6xl font-serif font-bold text-stone-900 mb-2 flex items-center gap-3">
-            <ShoppingCart className="w-10 h-10 text-amber-600" />
+            <ShoppingCart className="w-10 h-10 text-stone-700" />
             Place Your Order
           </h1>
           <p className="text-lg text-stone-700">
@@ -143,11 +143,11 @@ export default function Order({ onNavigate }: OrderProps) {
                   {orderItems.map((item) => (
                     <div
                       key={item.id}
-                      className="flex items-center justify-between p-4 border border-stone-200 rounded-lg hover:border-amber-300 transition-colors"
+                      className="flex items-center justify-between p-4 border border-stone-200 rounded-lg hover:border-mint-400 hover:bg-mint-50 transition-colors"
                     >
                       <div>
                         <h3 className="font-medium text-stone-900">{item.name}</h3>
-                        <p className="text-amber-700 font-semibold">${item.price.toFixed(2)}</p>
+                        <p className="text-stone-700 font-semibold">${item.price.toFixed(2)}</p>
                       </div>
                       <div className="flex items-center gap-3">
                         <button
@@ -189,7 +189,7 @@ export default function Order({ onNavigate }: OrderProps) {
                       name="name"
                       value={formData.name}
                       onChange={handleInputChange}
-                      className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 transition-colors ${
+                      className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-mint-500 transition-colors ${
                         errors.name ? 'border-red-500' : 'border-stone-300'
                       }`}
                       placeholder="Jane Smith"
@@ -207,7 +207,7 @@ export default function Order({ onNavigate }: OrderProps) {
                         name="email"
                         value={formData.email}
                         onChange={handleInputChange}
-                        className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 transition-colors ${
+                        className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-mint-500 transition-colors ${
                           errors.email ? 'border-red-500' : 'border-stone-300'
                         }`}
                         placeholder="jane@example.com"
@@ -224,7 +224,7 @@ export default function Order({ onNavigate }: OrderProps) {
                         name="phone"
                         value={formData.phone}
                         onChange={handleInputChange}
-                        className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 transition-colors ${
+                        className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-mint-500 transition-colors ${
                           errors.phone ? 'border-red-500' : 'border-stone-300'
                         }`}
                         placeholder="(555) 123-4567"
@@ -243,7 +243,7 @@ export default function Order({ onNavigate }: OrderProps) {
                       value={formData.pickupDate}
                       onChange={handleInputChange}
                       min={minDate}
-                      className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 transition-colors ${
+                      className={`w-full px-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-mint-500 transition-colors ${
                         errors.pickupDate ? 'border-red-500' : 'border-stone-300'
                       }`}
                     />
@@ -261,7 +261,7 @@ export default function Order({ onNavigate }: OrderProps) {
                       value={formData.requests}
                       onChange={handleInputChange}
                       rows={4}
-                      className="w-full px-4 py-3 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-amber-500 transition-colors resize-none"
+                      className="w-full px-4 py-3 border border-stone-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-mint-500 transition-colors resize-none"
                       placeholder="Any dietary restrictions, allergies, or special instructions..."
                     />
                   </div>
@@ -309,7 +309,7 @@ export default function Order({ onNavigate }: OrderProps) {
                           <span className="font-medium text-stone-900">{item.name}</span>
                           <span className="text-sm text-stone-500">x{item.quantity}</span>
                         </div>
-                        <div className="flex justify-between text-amber-700">
+                        <div className="flex justify-between text-stone-700">
                           <span className="text-sm">${item.price.toFixed(2)} each</span>
                           <span className="font-semibold">
                             ${(item.price * item.quantity).toFixed(2)}
@@ -324,7 +324,7 @@ export default function Order({ onNavigate }: OrderProps) {
                       <span className="text-stone-700">Subtotal</span>
                       <span className="text-stone-900">${total.toFixed(2)}</span>
                     </div>
-                    <div className="flex justify-between items-center text-amber-700 text-sm mb-4">
+                    <div className="flex justify-between items-center text-stone-600 text-sm mb-4">
                       <span>Tax (estimated)</span>
                       <span>${(total * 0.08).toFixed(2)}</span>
                     </div>

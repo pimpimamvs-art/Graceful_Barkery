@@ -30,7 +30,7 @@ export default function Gallery({ onNavigate }: GalleryProps) {
   return (
     <div className="page-transition">
       {/* Header Section */}
-      <section className="bg-gradient-to-b from-stone-50 to-white py-16 border-b border-stone-200">
+      <section className="bg-gradient-to-b from-mint-100 to-white py-16 border-b border-mint-200">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h1 className="text-5xl md:text-6xl font-serif font-bold text-stone-900 mb-4">
             Our Gallery
@@ -72,7 +72,7 @@ export default function Gallery({ onNavigate }: GalleryProps) {
                 <h3 className="text-white text-xl font-serif font-semibold mb-1">
                   {item.title}
                 </h3>
-                <p className="text-amber-200 text-sm">{item.category}</p>
+                <p className="text-mint-300 text-sm">{item.category}</p>
               </div>
             </div>
           ))}
@@ -80,7 +80,7 @@ export default function Gallery({ onNavigate }: GalleryProps) {
       </section>
 
       {/* CTA Section */}
-      <section className="bg-stone-100 py-16 mt-8">
+      <section className="bg-mint-50 py-16 mt-8">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <h2 className="text-4xl md:text-5xl font-serif font-bold text-stone-900 mb-6">
             Inspired by What You See?
