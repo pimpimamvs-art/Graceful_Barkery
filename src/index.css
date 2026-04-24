@@ -20,7 +20,7 @@
 
 @layer components {
   .btn-primary {
-    @apply px-6 py-3 bg-amber-600 text-white font-medium rounded-lg hover:bg-amber-700 transition-colors duration-200;
+    @apply px-6 py-3 bg-stone-800 text-white font-medium rounded-lg hover:bg-stone-900 transition-colors duration-200;
   }
 
   .btn-secondary {
@@ -28,7 +28,7 @@
   }
 
   .btn-nav {
-    @apply text-stone-700 font-medium hover:text-amber-600 transition-colors duration-200;
+    @apply text-stone-700 font-medium hover:text-stone-900 transition-colors duration-200;
   }
 
   .section-title {
@@ -36,11 +36,11 @@
   }
 
   .product-card {
-    @apply bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200;
+    @apply bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-200 border border-mint-100;
   }
 
   .gallery-frame {
-    @apply bg-gradient-to-br from-stone-100 to-stone-200 flex items-center justify-center rounded-lg relative overflow-hidden;
+    @apply bg-gradient-to-br from-mint-50 to-mint-100 flex items-center justify-center rounded-lg relative overflow-hidden;
   }
 
   .page-transition {
