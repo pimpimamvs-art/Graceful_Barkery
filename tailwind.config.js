@@ -4,8 +4,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        serif: ['Playfair Display', 'serif'],
-        sans: ['Lato', 'sans-serif'],
+        serif: ['"Hello Honey"', 'cursive', 'serif'],
+        sans: ['"Hello Honey"', 'cursive', 'serif'],
       },
       colors: {
         amber: {
